@@ -4,23 +4,23 @@ import type {EbbinghausItem} from '../../types/store';
 
 const dateScalar = new GraphQLScalarType<Date, string>({
     name: 'Date',
-    parseValue(value: unknown) {
+    coerceInputValue(value: unknown) {
         return new Date(value as string);
     },
-    serialize(value: unknown) {
+    coerceOutputValue(value: unknown) {
         return (value as Date).toISOString();
     },
 });
 
 const voidScalar = new GraphQLScalarType({
     name: 'Void',
-    serialize() {
+    coerceOutputValue() {
         return null;
     },
-    parseValue() {
+    coerceInputValue() {
         return null;
     },
-    parseLiteral() {
+    coerceInputLiteral() {
         return null;
     },
 });
