@@ -1,10 +1,11 @@
-const CACHE_NAME = "ebbinghaus-v1"
+const CACHE_NAME = "ebbinghaus-v2"
 
 const APP_SHELL = [
     "/",
+    "/favicon.ico",
     "/manifest.webmanifest",
-    "/pwa-192.png",
-    "/pwa-512.png"
+    "/ebbinghaus-192.png",
+    "/ebbinghaus-512.png"
 ]
 
 self.addEventListener("install", event => {
