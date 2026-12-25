@@ -11,7 +11,10 @@ const app = express();
  * @type {import('vite').ViteDevServer}
  */
 let vite;
+let manifest;
 if (isProd) {
+    manifest = JSON.parse(await fs.readFile('./dist/client/.vite/manifest.json', 'utf-8'));
+
     const compression = (await import('compression')).default;
     app.use(compression());
 
@@ -38,11 +41,11 @@ else {
 app.use('*all', async (req, res) => {
     try {
         const url = req.originalUrl.replace(base, '');
-        const manifest = isProd ? await fs.readFile('./dist/client/manifest.json', 'utf-8') : undefined;
         const render = isProd
             ? (await import('./dist/server/server.js')).render
             : (await vite.ssrLoadModule('/src/server.tsx')).render;
 
+        res.type('html');
         render(url, req, res, manifest);
     }
     catch (e) {
